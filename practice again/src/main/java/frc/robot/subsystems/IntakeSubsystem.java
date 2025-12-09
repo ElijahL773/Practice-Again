@@ -16,8 +16,14 @@ public class IntakeSubsystem extends SubsystemBase {
   public IntakeSubsystem() {
     m_IntakeMotor1 = new TalonFX(Constants.IntakeConstants.k_IntakeMotor1);
     m_IntakeMotor2 = new TalonFX(Constants.IntakeConstants.k_IntakeMotor2);
+  
   }
-
+public void spinRobotMotor(){
+    m_IntakeMotor1.setVoltage(4);
+  }
+public void MoveRobot(double speed){
+  m_IntakeMotor1.setVoltage(speed * 4);
+}
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
